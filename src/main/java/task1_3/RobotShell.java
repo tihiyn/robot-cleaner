@@ -1,10 +1,11 @@
-package task1;
+package task1_3;
 
 import java.util.List;
 import java.util.Scanner;
 
-import task1.core.Device;
-import task1.core.Robot;
+import task1_3.core.Device;
+import task1_3.core.NonNegativeReal;
+import task1_3.core.Robot;
 
 public class RobotShell {
     private static void run(List<String> commands) {
@@ -49,10 +50,12 @@ public class RobotShell {
             switch (name) {
                 case "move" -> {
                     double distance = Double.parseDouble(words[1]);
-                    if (Double.isFinite(distance)) {
-                        robot.move(distance);
-                    } else {
+                    if (!Double.isFinite(distance)) {
                         warn("расстояние должно быть конечным числом", command);
+                    } else if (distance < 0) {
+                        warn("расстояние должно быть неотрицательным", command);
+                    } else {
+                        robot.move(new NonNegativeReal(distance));
                     }
                 }
                 case "turn" -> robot.turn(Integer.parseInt(words[1]));

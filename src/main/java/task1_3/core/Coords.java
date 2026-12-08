@@ -1,4 +1,4 @@
-package task1.core;
+package task1_3.core;
 
 public class Coords {
     private double x;

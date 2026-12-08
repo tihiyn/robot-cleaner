@@ -1,4 +1,4 @@
-package task1.core;
+package task1_3.core;
 
 public class SLAM {
     private final Coords coords;
@@ -9,10 +9,10 @@ public class SLAM {
         this.angle = new Angle();
     }
 
-    public void move(double distance) {
+    public void move(NonNegativeReal distance) {
         final double radians = angle.radians();
-        coords.byX(distance * Math.cos(radians));
-        coords.byY(distance * Math.sin(radians));
+        coords.byX(distance.toDouble() * Math.cos(radians));
+        coords.byY(distance.toDouble() * Math.sin(radians));
     }
 
     public void turn(int angle) {
