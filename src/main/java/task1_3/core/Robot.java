@@ -48,7 +48,7 @@ public class Robot {
 
         private static final Map<Device, Boolean> DEVICES_STATE_MAP = new HashMap<>(Map.of(
             Device.WATER, false,
-            Device.SAOP, false,
+            Device.SOAP, false,
             Device.BRUSH, false
         ));
 

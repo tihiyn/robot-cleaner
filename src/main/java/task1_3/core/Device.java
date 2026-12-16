@@ -2,7 +2,7 @@ package task1_3.core;
 
 public enum Device {
     WATER("water"),
-    SAOP("soap"),
+    SOAP("soap"),
     BRUSH("brush");
 
     public String name;

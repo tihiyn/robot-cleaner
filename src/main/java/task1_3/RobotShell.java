@@ -62,7 +62,7 @@ public class RobotShell {
                 case "set" -> {
                     Device device = switch (words[1]) {
                         case "water" -> Device.WATER;
-                        case "soap" -> Device.SAOP;
+                        case "soap" -> Device.SOAP;
                         case "brush" -> Device.BRUSH;
                         default -> null;
                     };
