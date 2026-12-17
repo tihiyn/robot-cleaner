@@ -7,7 +7,7 @@ import task1_3.core.Device;
 
 public class PureRobot {
 
-    record State(double x, double y, int angle, Device current) {}
+    public record State(double x, double y, int angle, Device current) {}
 
     public static State move(Consumer<List<Object>> transfer, double dist, State state) {
         final double radians = Math.toRadians(state.angle());
