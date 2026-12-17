@@ -9,7 +9,7 @@ public class PureRobot {
 
     record State(double x, double y, int angle, Device current) {}
 
-    private State move(Consumer<List<Object>> transfer, double dist, State state) {
+    public static State move(Consumer<List<Object>> transfer, double dist, State state) {
         final double radians = Math.toRadians(state.angle());
         final State newState = new State(
             state.x() + dist * Math.cos(radians),
@@ -21,7 +21,7 @@ public class PureRobot {
         return newState;
     }
 
-    private State turn(Consumer<List<Object>> transfer, int angle, State state) {
+    public static State turn(Consumer<List<Object>> transfer, int angle, State state) {
         final State newState = new State(
             state.x(),
             state.y(),
@@ -32,7 +32,7 @@ public class PureRobot {
         return newState;
     }
 
-    private State set(Consumer<List<Object>> transfer, Device d, State state) {
+    public static State set(Consumer<List<Object>> transfer, Device d, State state) {
         final State newState = new State(
             state.x(),
             state.y(),
@@ -43,25 +43,13 @@ public class PureRobot {
         return newState;
     }
 
-    private State start(Consumer<List<Object>> transfer, State state) {
+    public static State start(Consumer<List<Object>> transfer, State state) {
         transfer.accept(List.of("START WITH ", state.current()));
         return state;
     }
 
-    private State stop(Consumer<List<Object>> transfer, State state) {
+    public static State stop(Consumer<List<Object>> transfer, State state) {
         transfer.accept(List.of("STOP"));
         return state;
-    }
-
-    public State make(Consumer<List<Object>> transfer, String command, State state) {
-        String[] cmd = command.strip().split("\\s+");
-        return switch (cmd[0]) {
-            case "move" -> move(transfer, Double.parseDouble(cmd[1]), state);
-            case "turn" -> turn(transfer, Integer.parseInt(cmd[1]), state);
-            case "set" -> set(transfer, Device.valueOf(cmd[1]), state);
-            case "start" -> start(transfer, state);
-            case "stop" -> stop(transfer, state);
-            default -> state;
-        };
     }
 }
